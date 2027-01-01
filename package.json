@@ -1,0 +1,162 @@
+{
+  "name": "branchspace",
+  "displayName": "BranchSpace",
+  "version": "0.1.0",
+  "publisher": "Wareeday",
+  "description": "Run Git branches side by side with isolated worktrees, automatic port pairs and dedicated terminals.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Wareeday/BranchSpace.git",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#102635",
+    "theme": "dark"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "worktrees",
+    "git",
+    "branches",
+    "ports",
+    "parallel"
+  ],
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "main": "./src/extension.js",
+  "bin": {
+    "branchspace": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "branchspace.create",
+        "title": "Create Space",
+        "category": "BranchSpace",
+        "icon": "$(add)"
+      },
+      {
+        "command": "branchspace.attach",
+        "title": "Use Existing Branch",
+        "category": "BranchSpace",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "branchspace.refresh",
+        "title": "Refresh",
+        "category": "BranchSpace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "branchspace.open",
+        "title": "Open in New Window",
+        "category": "BranchSpace",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "branchspace.terminal",
+        "title": "Open Terminal with Ports",
+        "category": "BranchSpace",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "branchspace.ports",
+        "title": "Assign New Ports",
+        "category": "BranchSpace"
+      },
+      {
+        "command": "branchspace.copy",
+        "title": "Copy Folder Path",
+        "category": "BranchSpace"
+      },
+      {
+        "command": "branchspace.remove",
+        "title": "Remove Clean Worktree",
+        "category": "BranchSpace"
+      },
+      {
+        "command": "branchspace.forget",
+        "title": "Forget Missing Space",
+        "category": "BranchSpace"
+      },
+      {
+        "command": "branchspace.actions",
+        "title": "Manage Space",
+        "category": "BranchSpace"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "branchspace.spaces",
+          "name": "BranchSpace"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "branchspace.create",
+          "when": "view == branchspace.spaces",
+          "group": "navigation@0"
+        },
+        {
+          "command": "branchspace.attach",
+          "when": "view == branchspace.spaces",
+          "group": "navigation@1"
+        },
+        {
+          "command": "branchspace.refresh",
+          "when": "view == branchspace.spaces",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "branchspace.open",
+          "when": "view == branchspace.spaces && viewItem == space",
+          "group": "inline@0"
+        },
+        {
+          "command": "branchspace.terminal",
+          "when": "view == branchspace.spaces && viewItem == space",
+          "group": "inline@1"
+        },
+        {
+          "command": "branchspace.copy",
+          "when": "view == branchspace.spaces && viewItem == space",
+          "group": "actions@2"
+        },
+        {
+          "command": "branchspace.ports",
+          "when": "view == branchspace.spaces && viewItem == space",
+          "group": "actions@3"
+        },
+        {
+          "command": "branchspace.remove",
+          "when": "view == branchspace.spaces && viewItem == space",
+          "group": "actions@4"
+        },
+        {
+          "command": "branchspace.forget",
+          "when": "view == branchspace.spaces && viewItem == missing",
+          "group": "actions@5"
+        }
+      ]
+    }
+  }
+}

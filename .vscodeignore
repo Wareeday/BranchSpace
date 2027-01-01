@@ -1,0 +1,6 @@
+tests/**
+.github/**
+.vscode/**
+.gitignore
+CONTRIBUTING.md
+media/*.svg
